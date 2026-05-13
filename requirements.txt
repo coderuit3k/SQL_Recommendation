@@ -1,0 +1,16 @@
+unsloth
+python-dotenv
+fastapi
+uvicorn
+sqlite-utils
+pandas
+openai
+cohere
+qdrant-client
+sqlalchemy
+streamlit
+scipy
+matplotlib
+implicit
+lightgbm
+polars

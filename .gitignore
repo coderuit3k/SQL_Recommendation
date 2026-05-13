@@ -1,0 +1,28 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.cursor/
+unsloth_compiled_cache/
+
+# Virtual environments
+.venv
+
+# Data
+spider_data/
+db2/
+rec_data/
+finetune/CoT_data/
+
+# Finetuned models
+Qwen2.5_Coder_3B_Instruct/
+Qwen2.5_Coder_7B_Instruct/
+
+# Environment variables
+.env
+
+# Evaluation
+evaluation_reports/
