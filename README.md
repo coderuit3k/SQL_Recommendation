@@ -48,6 +48,45 @@ The screenshot below shows the updated recommendation experience with richer car
 
 The UI intentionally hides internal ranking scores and focuses on the result that matters to the user.
 
+## Environment setup
+
+Before running the app, create a local `.env` file in the project root.
+
+1. Copy the example file:
+
+```bash
+copy .env.example .env
+```
+
+2. Open `.env` and fill in your real values for the required keys:
+   - `OPENAI_API_KEY`
+   - `OPENAI_MODEL_NAME`
+   - `OPENAI_EMBED_MODEL`
+   - `COHERE_API_KEY`
+   - `SUPABASE_URL`
+   - `SUPABASE_SERVICE_ROLE_KEY`
+
+3. Keep the optional settings only if you use those services:
+   - `QDRANT_URL`
+   - `QDRANT_API_KEY`
+
+4. Leave the performance and training settings as-is unless you need to tune model training.
+
+Example `.env` file:
+
+```env
+OPENAI_API_KEY=sk-your-key-here
+OPENAI_MODEL_NAME=gpt-4.1-mini
+OPENAI_EMBED_MODEL=text-embedding-3-small
+COHERE_API_KEY=your-cohere-key
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
+QDRANT_URL=http://localhost:6333
+QDRANT_API_KEY=your-qdrant-key
+LOW_MEM_MODE=1
+ALS_USE_GPU=0
+```
+
 ## Run locally
 
 Install dependencies:
