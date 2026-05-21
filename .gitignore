@@ -16,6 +16,13 @@ spider_data/
 db2/
 rec_data/
 finetune/CoT_data/
+synthetic_data/customers.csv
+synthetic_data/cust_hist.csv
+synthetic_data/orders.csv
+synthetic_data/orderlines.csv
+
+# Evaluation logs
+backend/
 
 # Finetuned models
 Qwen2.5_Coder_3B_Instruct/
@@ -26,3 +33,6 @@ Qwen2.5_Coder_7B_Instruct/
 
 # Evaluation
 evaluation_reports/
+
+# Node modules
+node_modules/

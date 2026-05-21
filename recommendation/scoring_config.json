@@ -1,0 +1,12 @@
+{
+  "version": "v2.1-multistage-offline",
+  "clamp_min": 0.0,
+  "clamp_max": 1.0,
+  "weights": {
+    "w_cohere": 0.40,
+    "w_als": 0.30,
+    "w_offline": 0.15,
+    "w_price": 0.10,
+    "w_stock": 0.05
+  }
+}

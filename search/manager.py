@@ -25,7 +25,6 @@ class ProductContext:
     similarity_score: float = 0.0
     relevance_reason: str = ""  # "Same category", "Same actor", etc.
 
-
 class SearchManager:
     """
     Coordinate Search Pipeline.
@@ -40,11 +39,7 @@ class SearchManager:
         results = search_manager.retrieve("action movie")
     """
 
-    def __init__(
-        self,
-        top_k: int = 5,
-        vector_dimension: int = 1536,
-    ):
+    def __init__(self, top_k: int = 10, vector_dimension: int = 1536) -> None:
         self._top_k = top_k
         self._vector_dimension = vector_dimension
         self._search_engine: Optional[SearchEngine] = None
@@ -97,20 +92,20 @@ class SearchManager:
             # Composite text cho hybrid retrieval: title + actor + category + business attributes
             price_value = float(price) if price else 0.0
             if price_value < 10:
-                price_band = "giá rẻ"
+                price_band = "low price"
             elif price_value < 20:
-                price_band = "giá trung bình"
+                price_band = "medium price"
             else:
-                price_band = "giá cao"
+                price_band = "high price"
 
-            stock_status = "còn hàng" if (stock or 0) > 0 else "hết hàng"
-            special_label = "đặc biệt" if int(special or 0) == 1 else "thường"
-            sales_band = "bán chạy" if (sales or 0) >= 100 else "bán bình thường"
+            stock_status = "in stock" if (stock or 0) > 0 else "out of stock"
+            special_label = "special" if int(special or 0) == 1 else "regular"
+            sales_band = "best seller" if (sales or 0) >= 100 else "normal sales"
 
             doc_text = (
-                f"Tiêu đề: {title} | Diễn viên: {actor} | Thể loại: {cat_name} | "
-                f"Mức giá: {price_band} | Trạng thái kho: {stock_status} | "
-                f"Loại sản phẩm: {special_label} | Hiệu suất bán: {sales_band}"
+                f"Title: {title} | Actor: {actor} | Category: {cat_name} | "
+                f"Price band: {price_band} | Stock status: {stock_status} | "
+                f"Product type: {special_label} | Sales performance: {sales_band}"
             )
 
             metadata_list.append({
@@ -137,9 +132,8 @@ class SearchManager:
     def load_index(self) -> None:
         """Backward-compatible alias for cloud-only flow."""
         if self._search_engine is None:
-                self._search_engine = SearchEngine(
-                dimension=self._vector_dimension
-            )
+                self._search_engine = SearchEngine(dimension=self._vector_dimension)
+
         self._search_engine.ensure_ready()
 
     def is_index_ready(self) -> bool:
@@ -152,9 +146,8 @@ class SearchManager:
     def ensure_index(self, db_path: str = "db2/ds2.db") -> None:
         """Automatically connect collection or build data into Qdrant if empty."""
         if self._search_engine is None:
-            self._search_engine = SearchEngine(
-                dimension=self._vector_dimension
-            )
+            self._search_engine = SearchEngine(dimension=self._vector_dimension)
+
         self._search_engine.ensure_ready()
 
         if not self.is_index_ready():
@@ -220,17 +213,17 @@ class SearchManager:
         query_words = set(query_lower.split())
         title_words = set(title.split())
         if query_words & title_words:
-            reasons.append("Tên phim trùng khớp")
+            reasons.append("Title match")
 
         # Check match by actor
         if any(word in actor for word in query_words if len(word) > 2):
-            reasons.append("Cùng diễn viên")
+            reasons.append("Same actor")
 
         # Check match by category
         if any(word in category for word in query_words if len(word) > 2):
-            reasons.append("Cùng thể loại")
+            reasons.append("Same category")
 
         if not reasons:
-            reasons.append("Nội dung tương tự")
+            reasons.append("Similar content")
 
         return " | ".join(reasons)

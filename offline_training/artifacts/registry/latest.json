@@ -1,0 +1,53 @@
+{
+  "version": "20260516_072732",
+  "created_at": "2026-05-16T07:27:32.991046",
+  "approved": true,
+  "gate": {
+    "approved": true,
+    "checks": {
+      "precision_at_10": {
+        "value": 0.021000834028356966,
+        "threshold": 0.01,
+        "passed": true
+      },
+      "ndcg_at_10": {
+        "value": 0.07490490388731345,
+        "threshold": 0.03,
+        "passed": true
+      }
+    }
+  },
+  "artifacts": {
+    "model_path": "offline_training\\artifacts\\models\\20260516_072732\\lgbm_ranker.joblib",
+    "mappings_path": "offline_training\\artifacts\\models\\20260516_072732\\mappings.joblib",
+    "als_lookup_path": "offline_training\\artifacts\\models\\20260516_072732\\als_item_scores.joblib",
+    "feature_cols": [
+      "als_score",
+      "bm25_score",
+      "retrieval_overlap",
+      "popularity",
+      "trending",
+      "cat_affinity",
+      "actor_affinity",
+      "max_hist_sim",
+      "mean_hist_sim",
+      "price",
+      "price_dev",
+      "reorder_rate",
+      "stock_ratio",
+      "user_age",
+      "user_income",
+      "is_special",
+      "days_since_item_seen",
+      "days_since_user_purchase",
+      "same_cat_as_last",
+      "same_actor_as_last"
+    ]
+  },
+  "metrics": {
+    "precision_at_10": 0.021000834028356966,
+    "recall_at_10": 0.09977381945271853,
+    "ndcg_at_10": 0.07490490388731345
+  },
+  "notes": "offline_training pipeline auto-release"
+}

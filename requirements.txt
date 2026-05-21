@@ -14,3 +14,6 @@ matplotlib
 implicit
 lightgbm
 polars
+supabase
+tqdm
+scikit-learn

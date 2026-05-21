@@ -22,7 +22,7 @@ def parse_args():
     parser.add_argument("--model_path", type=str, default="sql_models/Qwen2.5_Coder_3B_Instruct")
     parser.add_argument("--test_data", type=str, default="finetune/CoT_data/cot_test.json")
     parser.add_argument("--db_base_dir", type=str, default="spider_data/test_database")
-    parser.add_argument("--output_file", type=str, default="evaluation_reports/finetuned_Qwen2.5_Coder_3B_Instruct.json")
+    parser.add_argument("--output_file", type=str, default="evaluation_reports/finetuned_Qwen2.5_Coder_3B_Instruct_v2.json")
     return parser.parse_args()
 
 def extract_sql(response: str) -> str:

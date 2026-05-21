@@ -5,7 +5,6 @@ import json
 import logging
 from typing import Dict
 from datasets import Dataset
-from transformers import DataCollatorForSeq2Seq
 from unsloth import FastLanguageModel, standardize_sharegpt, unsloth_train
 from unsloth.chat_templates import get_chat_template
 from trl import SFTConfig, SFTTrainer
@@ -175,16 +174,18 @@ def train():
         save_total_limit=2,
         load_best_model_at_end=True,
         report_to="none",
-        seed=3407
+        seed=3407,
+        dataset_text_field="text",
+        packing=False,
     )
 
     # SFTTrainer
     trainer = SFTTrainer(
         model=model,
+        tokenizer=tokenizer,
         train_dataset=train_dataset,
         eval_dataset=val_dataset,
-        data_collator=DataCollatorForSeq2Seq(tokenizer), # tạo 1 lô dữ liệu từ train hoặc val dataset
-        args=training_args
+        args=training_args,
     )
 
     # Train

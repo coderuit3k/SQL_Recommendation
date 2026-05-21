@@ -56,7 +56,6 @@ def fmt_col(col_idx: int, schema: Dict, agg: int = 0) -> str:
         return f"{AGG_OPS[agg]}({qualified})"
     return qualified
 
-
 # Extract Grounded Schema from sql field
 def extract_grounded_schema(sql: Dict, schema: Dict) -> str:
     """
@@ -169,7 +168,6 @@ def extract_grounded_schema(sql: Dict, schema: Dict) -> str:
         lines.append(f"Joins: {'; '.join(joins)}")
 
     return "\n".join(lines)
-
 
 # Generate IR Steps from sql field
 def generate_ir_steps(sql: Dict, schema: Dict) -> str:
@@ -298,7 +296,6 @@ def generate_ir_steps(sql: Dict, schema: Dict) -> str:
 
     return "\n".join(steps) if steps else "1. Select all rows from the table"
 
-
 # Build prompt string
 SYSTEM_MSG = (
     "You are an expert SQLite database engineer. "
@@ -312,9 +309,28 @@ SYSTEM_MSG = (
 
 def build_sharegpt_conversations(question: str, full_schema: str, grounded: str, ir_steps: str, sql: str) -> List[Dict[str, str]]:
     return [
-        {"from": "system", "value": SYSTEM_MSG},
-        {"from": "human", "value": f"Schema:\n{full_schema}\n\nQuestion:\n{question}"},
-        {"from": "gpt", "value": f"**Grounded Schema:**\n{grounded}\n\n**Logical Steps:**\n{ir_steps}\n\n**SQL:**\n{sql}"}
+        {
+            "from": "system",
+            "value": SYSTEM_MSG,
+        },
+        {
+            "from": "human",
+            "value": (
+                f"Schema:\n{full_schema}\n\n"
+                f"Question:\n{question}\n\n"
+                f"**SQL:**\n{sql}\n\n"
+                f"**Grounded Schema:**\n{grounded}\n\n"
+                f"**Logical Steps:**\n{ir_steps}"
+            ),
+        },
+        {
+            "from": "gpt",
+            "value": (
+                f"**SQL:**\n{sql}\n\n"
+                f"**Grounded Schema:**\n{grounded}\n\n"
+                f"**Logical Steps:**\n{ir_steps}"
+            ),
+        },
     ]
 
 

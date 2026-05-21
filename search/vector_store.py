@@ -1,11 +1,11 @@
 import os
 import uuid
-from openai import OpenAI
-from dotenv import load_dotenv
-from typing import List, Dict, Any, Optional
 from abc import ABC, abstractmethod
+from typing import Any, Dict, List, Optional
+from dotenv import load_dotenv
+from openai import OpenAI
 from qdrant_client import QdrantClient, models
-from qdrant_client.http.models import PointStruct, Document
+from qdrant_client.http.models import Document, PointStruct
 from search.rerank import rerank_results_from_db
 
 # Load environment variables
@@ -156,6 +156,7 @@ class QdrantVectorStore(BaseVectorStore):
         results = []
         for hit in hits:
             payload = dict(hit.payload or {})
+            payload["rrf_score"] = float(hit.score)
             payload["similarity_score"] = float(hit.score)
             results.append(payload)
 
